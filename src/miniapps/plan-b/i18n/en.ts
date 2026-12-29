@@ -1,0 +1,228 @@
+import { calendarEn } from './calendar-messages.ts';
+
+export const en = {
+  calendar: calendarEn,
+  flow: {
+    choiceRequired: 'Choose an option or write your own.',
+    customChoice: 'Write my own',
+    situationPlaceholder: 'For example: I get home late',
+    actionPlaceholder: 'For example: I read one page',
+    prefixHint: 'Write only what comes after “{prefix}”.',
+    removePrefix: 'Remove repeated “{prefix}”',
+    footerAbout: 'About Plan B',
+    quickActions: {
+      exercise: ['I stretch for two minutes', 'I walk for five minutes'],
+      reading: ['I read one page', 'I read for two minutes'],
+      saving: ['I save a small amount', 'I review one expense from today'],
+      language: ['I practise one new word', 'I review for two minutes'],
+      sleep: [
+        'I leave my phone away from my bed',
+        'I go to bed five minutes earlier',
+      ],
+      phone: [
+        'I leave my phone in another room',
+        'I turn off notifications for ten minutes',
+      ],
+    },
+    purposePlaceholder: 'For example: read more',
+    purposeHint:
+      'Pick something that matters to you. Your bad day plan will help when that goal gets difficult.',
+    obstacleTitle: 'What could get in your way?',
+    situationTitle: 'When is it hard to follow through?',
+    actionTitle: 'What will you do to keep going?',
+    situationHint:
+      'A specific situation you can recognise. This will be your cue to act.',
+    actionHint:
+      'Something small and possible, even on a bad day. Five minutes can be enough.',
+    nextPurpose: 'Continue',
+    nextOther: 'Continue',
+    nextSituation: 'Continue',
+    ideas: 'Need an idea?',
+    previewTitle: 'Your plan is taking shape',
+    previewExample: 'What it could look like · example',
+    previewGoal: 'One goal. Another way forward.',
+    previewSituation: 'the day gets difficult',
+    previewAction: 'I do a small version of my goal',
+    previewNote: 'A specific cue + a possible response.',
+    previewFooter:
+      "You don't need a perfect day. You need to know what to do when it isn't.",
+    privacyShort: 'No account. Only in this browser.',
+    privacyLabel: 'How it works and privacy',
+    resultTitle: 'Your Plan B',
+    resultHint: 'A way to keep going, even on a bad day.',
+    calendarHint:
+      'Choose a time and days. Repeats for 4 weeks; alerts depend on your calendar.',
+    calendarOptional: 'Add a reminder',
+    scheduleHint:
+      'Your schedule is saved when you prepare the reminder. Reloading earlier restores the last prepared schedule.',
+    schedulePrepare: 'Prepare reminder',
+    scheduleReady:
+      'Schedule prepared. You can add it to your calendar or open Google Calendar.',
+    scheduleWithoutTime: 'Continue without a reminder',
+    scheduleCleared: 'No reminder. Your plan and image are still available.',
+  },
+  ui: {
+    subtitle: 'A way to keep going, even on a bad day.',
+    headline: "It's {month} and you've already quit your goal.",
+    question: 'What do you want to achieve?',
+    januaryQuestion: 'What do you want to achieve this year?',
+    obstacleQuestion:
+      "Imagine it's {month} 1 and you've stopped. What happened?",
+    planTitle: 'Your plan for that day',
+    loading: 'Preparing your plan…',
+    start: 'Start',
+    exampleButton: 'See an example',
+    undo: 'Undo',
+    back: 'Back',
+    next: 'Next',
+    viewPlan: 'See my plan',
+    reset: 'Start again',
+    if: 'If',
+    then: 'then',
+    goalLabel: 'Your goal',
+    situationLabel: 'Situation',
+    actionLabel: 'Action',
+    otherLabel: 'Other obstacle',
+    timeLabel: 'Time',
+    daysLabel: 'Days',
+    obstacleHint: 'Choosing an obstacle takes you to the next step.',
+    otherPlaceholder: 'Say it in a few words',
+    situationHint:
+      'Could you see it in a photo? If not, make it more specific.',
+    actionHint: 'Something small: 5 minutes or less.',
+    timeQuestion: 'What time?',
+    timeHint: "Add a time and we'll make a reminder for your calendar.",
+    stepTemplate: 'Step {current} of {total}',
+    counterTemplate: '{current} of {max} characters',
+    exampleTag: 'Example',
+    privacy:
+      'Free, no account. Your text is processed in this browser and temporarily saved when your browser allows it. Clear it with “Start again”. It only leaves if you export it to Google or share the image.',
+    memory:
+      'Your browser cannot save your progress. It will last while this page stays open.',
+    invalid: 'Your saved progress could not be restored. Start again.',
+    deleteFailed:
+      "The saved copy could not be cleared. You can delete this site's data in your browser settings.",
+    languageLoss:
+      'Changing language will lose your progress because your browser cannot save it.',
+    errorLength: 'Enter between {min} and {max} characters.',
+    errorLine: 'Enter a single line without line breaks.',
+    errorControl:
+      "There's an invisible character that can't be used. Type the text again.",
+    errorRequired: 'Complete this field.',
+    errorTime: 'Choose a valid time.',
+    errorDays: 'Select at least one day or remove the time.',
+    errorObstacle: 'Choose an obstacle.',
+    monthLabel: 'Month',
+    planLabel: 'Your plan',
+    stamp: 'Not this {month}.',
+    calendarSummary: '{days} at {time}, for 4 weeks',
+    allDays: 'Every day',
+    workingDays: 'Monday to Friday',
+    noTime: 'Add a time to create the reminder.',
+    addTime: 'Add a time',
+    calendarHint: 'When it alerts you depends on your calendar settings.',
+    catalogue: 'More miniapps',
+    noScript:
+      'Enable JavaScript to prepare your plan. Your text is processed in this browser.',
+  },
+  exports: {
+    shareImage: 'Share image',
+    editPlan: 'Edit my plan',
+    imageOptions: 'Other ways to save',
+    downloadImage: 'Download PNG',
+    imageDimensions: 'PNG · 1179 × 2556 · static image',
+    shareHelp:
+      'A clean Bad Day Plan link will be shared, without your sentence or schedule.',
+    calendarTitle: 'Remind me',
+    calendarDownload: 'Download calendar (.ics)',
+    google: 'Add to Google Calendar',
+    continue: 'Continue',
+    cancel: 'Cancel',
+    googleWarning:
+      'Google Calendar will open with your plan. The text will be sent to Google and may remain in the URL and history. Review and save the event there.',
+    duplicateWarning: 'Importing the file again may duplicate events.',
+    wallpaperTitle: 'Your wallpaper',
+    saveImage: 'Download image',
+    openImage: 'Open image',
+    imageLabel: 'Plan B',
+    imageNotice:
+      'The image contains your plan. If you choose another app when sharing it, that app will receive the image.',
+    imagePreparing: 'Preparing image…',
+    imageReady: 'Plan image ready',
+    imageInstructions:
+      'Check the download or chosen destination. You can also open the image to save it manually; options depend on your browser and system. Then choose the image in your wallpaper settings.',
+    retryImage: 'Prepare image again',
+    shareTitle: 'Share Bad Day Plan',
+    share: 'Share',
+    copy: 'Copy link',
+    shareText: 'Make your bad day plan in 2 minutes.',
+    copied: 'Link copied',
+    shared: 'Link shared',
+    filePrepared: 'File prepared. Check the download or destination app.',
+    googleOpened: 'Review and save the event in Google Calendar.',
+    offline: 'You need a connection for this. Your plan is still here.',
+    offlineNote:
+      'Once this page is fully loaded and kept open, you can finish your plan and generate the files offline.',
+    exportError:
+      'The file could not be prepared. Your plan is still here; try again.',
+    popupError:
+      'Google Calendar could not be opened. Allow the new tab or download the calendar file.',
+    shareError: 'Sharing failed. You can copy the link.',
+    imageError:
+      'The image could not be saved. You can open it to save it manually.',
+    imagePrepareError:
+      'The image could not be prepared. Your plan is still here; try again.',
+    manualCopy:
+      'The link could not be copied automatically. Select and copy it.',
+    linkLabel: 'Tool link',
+    busy: 'Wait for the current action to finish.',
+  },
+  obstacles: {
+    time: 'I ran out of time',
+    motivation: 'I lost motivation',
+    unexpected: 'Something came up',
+    overload: 'It was too much',
+    forgetting: 'I forgot',
+    other: 'Something else',
+  },
+  suggestions: {
+    purpose: [
+      'Exercise more',
+      'Read more',
+      'Save money',
+      'Learn a language',
+      'Sleep better',
+      'Use my phone less',
+    ],
+    situation: {
+      other: ['the day gets complicated', 'my routine changes'],
+      time: ['I get home late', 'my day is full of meetings'],
+      motivation: ["I don't feel like it at all", 'I have no energy left'],
+      unexpected: ['something unexpected happens', 'my plans change'],
+      overload: ['it feels like too much', "I've skipped a few days"],
+      forgetting: [
+        "the time comes and I haven't remembered",
+        'my routine changes',
+      ],
+    },
+    action: {
+      time: ['I do a 5-minute version', 'I do it right after I wake up'],
+      motivation: [
+        'I start with just 2 minutes and then decide',
+        'I get things ready and start with the easiest part',
+      ],
+      unexpected: ['I move it to the next morning', 'I do half of it that day'],
+      overload: ['I do the smallest version', 'I come back with half the goal'],
+      forgetting: [
+        'I do it as soon as I see the reminder',
+        'I attach it to something I already do, like coffee',
+      ],
+      other: ['I do a 5-minute version', 'I move it to the next day'],
+    },
+  },
+  example: {
+    purpose: 'Exercise 3 times a week',
+    situation: 'I get home after 8 p.m.',
+    action: 'I do 5 minutes of stretching before I sit on the couch',
+  },
+};

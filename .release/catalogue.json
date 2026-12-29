@@ -1,4 +1,11 @@
 {
   "schemaVersion": 1,
-  "miniapps": []
+  "miniapps": [
+    {
+      "slug": "plan-b",
+      "assets": [
+        "public/brand/plan-b/icon.png"
+      ]
+    }
+  ]
 }

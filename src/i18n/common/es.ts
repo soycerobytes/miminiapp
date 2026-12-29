@@ -26,16 +26,33 @@ export const es = {
     cta: 'Ver el catálogo',
   },
   catalogue: {
-    eyebrow: 'Por explorar',
     title: 'El catálogo',
     quietLines: ['Pequeñas herramientas.', 'A su ritmo.'],
     open: 'Abrir herramienta',
+    new: 'Nueva',
+    categories: {
+      calculator: 'Calculadoras',
+      productivity: 'Productividad',
+      everyday: 'Día a día',
+      science: 'Ciencia',
+      game: 'Juegos',
+      experience: 'Experiencias',
+    },
     emptyTitleLines: ['Un espacio para', 'lo que viene.'],
     emptyDescription:
       'Aún no hay miniapps publicadas. Aquí aparecerán las herramientas cuando estén listas.',
     emptyNoteLines: ['Espacio para', 'lo que viene'],
   },
-  footer: { description: 'Hecho para explorar' },
+  footer: {
+    description:
+      'MiMiniApp es un proyecto personal: herramientas pequeñas y gratuitas para resolver, explorar y jugar. No necesitas cuenta, y lo que escribes, eliges o subes se procesa en tu navegador y no se envía a nuestros servidores.',
+    legal: 'Información legal',
+    links: {
+      privacy: 'Privacidad',
+      legal: 'Aviso legal',
+      credits: 'Créditos',
+    },
+  },
   appearance: {
     label: 'Apariencia',
     light: 'Claro',

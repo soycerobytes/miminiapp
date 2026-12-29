@@ -1,0 +1,688 @@
+
+/* The view-transition opt-in lives in ViewTransitionInit, first in <head>. */
+
+@layer components {
+  :root {
+    --icon-plate: transparent;
+    --icon-scale: 1;
+    --cat-out: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  :root[data-theme='dark'] {
+    --icon-plate: #f7f5f0;
+    --icon-scale: 0.74;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      --icon-plate: #f7f5f0;
+      --icon-scale: 0.74;
+    }
+  }
+
+  .catalogue-section .section-heading h2 {
+    margin-top: 0;
+  }
+
+  /* ---- Rows ---- */
+  .catalogue-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.625rem;
+  }
+  .catalogue-card {
+    min-width: 0;
+    container: catalogue-row / inline-size;
+  }
+  .card-link {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+    box-sizing: border-box;
+    height: 100%;
+    isolation: isolate;
+    border: 1px solid var(--color-panel-border);
+    border-radius: var(--radius-card);
+    padding: 0.875rem 1rem 0.875rem 0.875rem;
+    background: var(--color-panel);
+    color: var(--color-ink);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition:
+      transform 220ms var(--cat-out),
+      border-color 220ms var(--cat-out);
+  }
+  .card-link::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    /* Clipped by its own corners, so the «Nueva» sticker can overhang. */
+    border-radius: inherit;
+    background: radial-gradient(
+      14rem circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      color-mix(in srgb, var(--color-brand) 18%, transparent),
+      transparent 70%
+    );
+    content: '';
+    opacity: 0;
+    transition: opacity 260ms var(--cat-out);
+  }
+  .card-link:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+  .card-link:active {
+    transform: scale(0.98);
+    transition-duration: 120ms;
+  }
+  .card-text {
+    display: grid;
+    gap: 0.25rem;
+    min-width: 0;
+    /* A long name breaks rather than push the card off the screen. */
+    overflow-wrap: anywhere;
+  }
+  .card-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.125rem 0.625rem;
+  }
+  .catalogue-card h3 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 1.0625rem;
+    font-weight: 650;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .card-category {
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .card-text p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+  .card-arrow {
+    width: 1.125rem;
+    height: 1.125rem;
+    fill: none;
+    stroke: var(--color-muted);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition:
+      transform 220ms var(--cat-out),
+      stroke 220ms var(--cat-out);
+  }
+  .card-link:focus-visible .card-arrow {
+    stroke: var(--color-brand);
+    transform: translateX(4px);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card-link:hover {
+      border-color: color-mix(
+        in srgb,
+        var(--color-brand) 65%,
+        var(--color-panel-border)
+      );
+      transform: translateY(-2px);
+    }
+    .card-link:hover::before {
+      opacity: 1;
+    }
+    .card-link:hover .card-arrow {
+      stroke: var(--color-brand);
+      transform: translateX(4px);
+    }
+  }
+  @container catalogue-row (max-width: 17rem) {
+    .card-link {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 0.75rem 1rem;
+    }
+    .card-link > .app-icon {
+      grid-area: 1 / 1;
+    }
+    .card-link > .card-arrow {
+      grid-area: 1 / 2;
+      align-self: center;
+    }
+    .card-link > .card-text {
+      grid-area: 2 / 1 / 3 / -1;
+    }
+    /* The sticker overhangs the top corner: the icon starts below it. */
+    [data-new-until] .card-link {
+      padding-top: 2rem;
+    }
+  }
+  @media (min-width: 48rem) {
+    .catalogue-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.875rem 1.25rem;
+    }
+    .card-link {
+      padding: 1rem 1.25rem 1rem 1rem;
+    }
+  }
+
+  /* A sticker stuck on the card's top-left corner, like a new offer. It
+     stays in the link, so the row's name still says «Nueva». */
+  .new-badge {
+    position: absolute;
+    top: -0.8125rem;
+    left: -0.625rem;
+    z-index: 1;
+    display: none;
+  }
+  .new-badge-pill {
+    position: relative;
+    display: inline-flex;
+    overflow: hidden;
+    border-radius: 999px;
+    padding: 0.4375rem 0.875rem;
+    background: #c5f44d;
+    box-shadow:
+      0 0 0 2px var(--color-panel),
+      0 0.375rem 0.875rem rgb(29 26 40 / 0.28);
+    color: #1d1a28;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transform: rotate(-10deg);
+    transform-origin: 50% 60%;
+  }
+  /* The gloss that sweeps across it when it pops. */
+  .new-badge-pill::after {
+    position: absolute;
+    inset: -0.5rem auto -0.5rem 0;
+    width: 1.25rem;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgb(255 255 255 / 0.75),
+      transparent
+    );
+    content: '';
+    transform: translateX(-2.5rem) skewX(-20deg);
+  }
+  [data-new-until] {
+    grid-column: 1 / -1;
+    /* Room above for the sticker's overhang. */
+    margin-top: 0.75rem;
+  }
+  [data-new-until] .new-badge {
+    display: inline-flex;
+  }
+  [data-new-until] .card-link {
+    padding-block: 1.125rem;
+    border-color: color-mix(
+      in srgb,
+      var(--color-brand) 55%,
+      var(--color-panel-border)
+    );
+    background: linear-gradient(
+      120deg,
+      color-mix(in srgb, var(--color-brand) 14%, var(--color-panel)),
+      var(--color-panel) 60%
+    );
+  }
+  [data-new-until] .card-title-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+  }
+  [data-new-until] h3 {
+    font-size: 1.25rem;
+  }
+  [data-new-until] .app-icon-row {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+  /* A shorter row on wide screens: room so the sticker never touches the
+     icon. */
+  @media (min-width: 48rem) {
+    [data-new-until] .card-link {
+      padding-block: 1.625rem 1.125rem;
+    }
+  }
+
+  /* ---- Icons: plate in dark, own art inside ---- */
+  .app-icon {
+    position: relative;
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 1rem;
+    background: var(--icon-plate);
+  }
+  .app-icon-row {
+    width: 3.75rem;
+    height: 3.75rem;
+  }
+  .app-icon-heading {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.625rem;
+  }
+  /* Scaled, not resized: switching theme moves nothing in the layout. */
+  .app-icon-art {
+    display: block;
+    width: 100%;
+    height: 100%;
+    scale: var(--icon-scale);
+  }
+  .app-icon-art svg,
+  .app-icon-art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    object-fit: contain;
+  }
+  .app-icon-placeholder {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-control);
+    background: var(--color-tint);
+    color: var(--color-tint-ink);
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  /* ---- Entrance: once per load, when the catalogue comes into view ---- */
+  [data-catalogue-motion='waiting'] .catalogue-card {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  [data-catalogue-motion='entered'] .catalogue-card {
+    animation: cat-rise 520ms var(--cat-out) both;
+    animation-delay: calc(min(var(--card-index, 0), 8) * 70ms);
+  }
+  [data-catalogue-motion='entered'] .app-icon-row {
+    animation: cat-assemble 560ms var(--cat-out) both;
+    animation-delay: calc(min(var(--card-index, 0), 8) * 70ms + 90ms);
+  }
+
+  /* ---- Loops: each icon breathes on its own, and every few seconds one of
+     them does its gesture, in turn down the list (a relay). Perceptible on a
+     phone, where there is no hover. ---- */
+  .app-icon-art .icon-beam {
+    transform-box: view-box;
+    transform-origin: 40px 44px;
+  }
+  .app-icon-art .icon-block,
+  .app-icon-art .icon-bubble {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+  .app-icon-art img {
+    transform-origin: 50% 90%;
+  }
+  .app-icon-art .icon-shrink {
+    transform-box: view-box;
+    transform-origin: 40px 40px;
+  }
+  .app-icon-art .icon-coin {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+  }
+  .app-icon-art .icon-deal {
+    transform-box: view-box;
+    transform-origin: 49px 58px;
+  }
+  .app-icon-art .icon-line {
+    transform-box: fill-box;
+    transform-origin: 0 50%;
+  }
+  [data-motion='app-icon'] {
+    --relay-delay: calc(var(--card-index, 0) * 2.4s + 1.4s);
+  }
+  .motion-ready [data-motion-seen='true'][data-icon='plan-b'] img {
+    animation: icon-leap 7.2s ease-in-out var(--relay-delay) infinite;
+  }
+  /* «Nueva» pops (grows, settles, rests) with a gloss while on screen; the
+     pause button and reduced motion stop it, and the tilt stays. */
+  @media (prefers-reduced-motion: no-preference) {
+    .motion-ready
+      [data-motion-seen='true'][data-motion='new-badge']
+      .new-badge-pill {
+      animation: new-pop 2.6s ease-in-out infinite;
+    }
+    .motion-ready
+      [data-motion-seen='true'][data-motion='new-badge']
+      .new-badge-pill::after {
+      animation: new-gloss 2.6s ease-in-out infinite;
+      /* Pauses with its pill: the pause rule only reaches elements. */
+      animation-play-state: inherit;
+    }
+  }
+
+  /* ---- A bigger gesture on hover, keyboard focus or touch ---- */
+  @media (prefers-reduced-motion: no-preference) {
+    .card-link:active::before {
+      opacity: 1;
+      transition-duration: 80ms;
+    }
+    .motion-ready
+      .card-link:is(:focus-visible, :active)
+      [data-motion-seen='true'][data-icon='plan-b']
+      img {
+      animation: icon-hop 560ms var(--cat-out);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+    .motion-ready
+      .card-link:hover
+      [data-motion-seen='true'][data-icon='plan-b']
+      img {
+      animation: icon-hop 560ms var(--cat-out);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card-link,
+    .card-link::before,
+    .card-arrow {
+      transition: none;
+    }
+    .card-link:hover,
+    .card-link:active {
+      transform: none;
+    }
+    .card-link:hover::before {
+      opacity: 0;
+    }
+    .card-link:hover .card-arrow,
+    .card-link:focus-visible .card-arrow {
+      transform: none;
+    }
+    .app-icon {
+      view-transition-name: none !important;
+    }
+  }
+}
+
+::view-transition-group(*) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 240ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 120ms;
+  }
+}
+
+@keyframes cat-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+@keyframes cat-assemble {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) rotate(-8deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.05) rotate(1deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes icon-teeter {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+@keyframes icon-tip {
+  0% {
+    transform: rotate(0deg);
+  }
+  35% {
+    transform: rotate(-7deg);
+  }
+  70% {
+    transform: rotate(5deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes icon-deal {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(6deg) translateX(1.5px);
+  }
+}
+@keyframes icon-flip {
+  0% {
+    transform: rotate(0deg);
+  }
+  55% {
+    transform: rotate(-14deg) translate(-6px, 1px);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes icon-shrink {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.82);
+  }
+}
+@keyframes icon-squeeze {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(0.68);
+  }
+  70% {
+    transform: scale(0.88);
+  }
+}
+@keyframes icon-coin {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+@keyframes icon-coin-drop {
+  0%,
+  100% {
+    transform: none;
+  }
+  45% {
+    transform: translate(-6px, 7px) scale(0.86);
+  }
+  75% {
+    transform: translate(-1px, -2px);
+  }
+}
+@keyframes icon-tally {
+  0%,
+  14%,
+  100% {
+    transform: none;
+  }
+  5%,
+  8% {
+    transform: scaleX(0.55);
+  }
+}
+@keyframes icon-wave {
+  to {
+    transform: translateX(37.8px);
+  }
+}
+@keyframes icon-bubble {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  55% {
+    opacity: 0;
+    transform: translateY(-9px) scale(0.7);
+  }
+  56% {
+    opacity: 0;
+    transform: translateY(5px) scale(0.4);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes icon-fill {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-8px);
+  }
+}
+/* Relay keyframes: the gesture lives in the first 15 % of a 7.2 s cycle. */
+@keyframes icon-drop {
+  0%,
+  15%,
+  100% {
+    transform: none;
+  }
+  5% {
+    transform: translateY(-14px) rotate(-10deg);
+  }
+  10% {
+    transform: translateY(0) scale(1.12, 0.84);
+  }
+  12.5% {
+    transform: translateY(-3px) scale(0.96, 1.05);
+  }
+}
+@keyframes icon-pour {
+  0%,
+  16%,
+  100% {
+    transform: none;
+  }
+  6%,
+  9% {
+    transform: translateY(-11px);
+  }
+}
+@keyframes icon-press-start {
+  0%,
+  15%,
+  100% {
+    transform: none;
+  }
+  6%,
+  9% {
+    transform: translate(5px, 5px);
+  }
+}
+@keyframes icon-press-end {
+  0%,
+  15%,
+  100% {
+    transform: none;
+  }
+  6%,
+  9% {
+    transform: translate(-5px, -5px);
+  }
+}
+/* Grows and shrinks around its tilt, then rests: a pop, never a blink. */
+@keyframes new-pop {
+  0%,
+  46%,
+  100% {
+    transform: rotate(-10deg) scale(1);
+  }
+  18% {
+    transform: rotate(-13deg) scale(1.18);
+  }
+  32% {
+    transform: rotate(-9deg) scale(0.97);
+  }
+}
+@keyframes new-gloss {
+  0%,
+  10% {
+    transform: translateX(-2.5rem) skewX(-20deg);
+  }
+  34%,
+  100% {
+    transform: translateX(7rem) skewX(-20deg);
+  }
+}
+@keyframes icon-leap {
+  0%,
+  100% {
+    transform: none;
+  }
+  4% {
+    transform: translateY(-9px) rotate(-8deg) scale(1.06);
+  }
+  8% {
+    transform: translateY(0) scale(1.08, 0.92);
+  }
+  11% {
+    transform: translateY(-2px) rotate(3deg) scale(0.98, 1.03);
+  }
+  14% {
+    transform: none;
+  }
+  55% {
+    transform: translateY(-3px) rotate(-3deg);
+  }
+}
+@keyframes icon-hop {
+  0% {
+    transform: none;
+  }
+  35% {
+    transform: translateY(-6px) scale(1.04, 0.97);
+  }
+  65% {
+    transform: translateY(0) scale(1.03, 0.96);
+  }
+  100% {
+    transform: none;
+  }
+}

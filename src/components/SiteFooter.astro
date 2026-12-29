@@ -1,12 +1,19 @@
 ---
 import Wordmark from './Wordmark.astro';
 import { getCommon } from '../i18n/common';
-import { homePath, type Locale } from '../lib/locales';
+import {
+  homePath,
+  institutionalPageIds,
+  institutionalPath,
+  type InstitutionalPageId,
+  type Locale,
+} from '../lib/locales';
 
 interface Props {
   locale: Locale;
+  page?: InstitutionalPageId;
 }
-const { locale } = Astro.props;
+const { locale, page } = Astro.props;
 const copy = getCommon(locale);
 ---
 
@@ -15,4 +22,14 @@ const copy = getCommon(locale);
     <Wordmark />
   </a>
   <p>{copy.footer.description}</p>
+  <nav class="footer-links" aria-label={copy.footer.legal}>
+    {institutionalPageIds.map((id) => (
+      <a
+        href={institutionalPath(locale, id)}
+        aria-current={id === page ? 'page' : undefined}
+      >
+        {copy.footer.links[id]}
+      </a>
+    ))}
+  </nav>
 </footer>

@@ -1,3 +1,5 @@
+import type { MiniappCategory } from '../../lib/miniapp-registry';
+
 export interface CommonCopy {
   meta: { title: string; description: string };
   navigation: {
@@ -18,15 +20,23 @@ export interface CommonCopy {
     cta: string;
   };
   catalogue: {
-    eyebrow: string;
     title: string;
     quietLines: readonly string[];
     open: string;
+    /** Badge on the newest app while it is new. */
+    new: string;
+    /** Short names of the kinds of tool, shown on each catalogue row. */
+    categories: Readonly<Record<MiniappCategory, string>>;
     emptyTitleLines: readonly string[];
     emptyDescription: string;
     emptyNoteLines: readonly string[];
   };
-  footer: { description: string };
+  footer: {
+    description: string;
+    /** Name of the footer navigation to the institutional pages. */
+    legal: string;
+    links: { privacy: string; legal: string; credits: string };
+  };
   appearance: { label: string; light: string; dark: string; system: string };
   motion: {
     pause: string;

@@ -1,9 +1,10 @@
 ---
 import AppearanceInit from '../components/AppearanceInit.astro';
+import ViewTransitionInit from '../components/ViewTransitionInit.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { getCommon } from '../i18n/common';
-import type { Locale } from '../lib/locales';
+import type { InstitutionalPageId, Locale } from '../lib/locales';
 import '../styles/global.css';
 
 interface Props {
@@ -11,9 +12,18 @@ interface Props {
   title?: string;
   description?: string;
   appSlug?: string;
+  /** Institutional page, so the language switch keeps the same page. */
+  page?: InstitutionalPageId;
+  /** The home page, where the catalogue is: a transition lands on it. */
+  home?: boolean;
 }
 
-const { locale, title, description, appSlug } = Astro.props;
+const { locale, title, description, appSlug, page, home } = Astro.props;
+const transitionTarget = appSlug
+  ? 'miniapp-title'
+  : home
+    ? 'catalogo'
+    : undefined;
 const copy = getCommon(locale);
 ---
 
@@ -21,6 +31,7 @@ const copy = getCommon(locale);
 <html lang={locale}>
   <head>
     <meta charset="UTF-8" />
+    <ViewTransitionInit target={transitionTarget} />
     <AppearanceInit />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description ?? copy.meta.description} />
@@ -46,15 +57,21 @@ const copy = getCommon(locale);
       {copy.navigation.skip}
     </a>
     <div class="site-container" id="inicio">
-      <SiteHeader locale={locale} appSlug={appSlug} />
+      <SiteHeader locale={locale} appSlug={appSlug} page={page} />
       <main id="contenido" tabindex="-1">
         <slot />
       </main>
-      <SiteFooter locale={locale} />
+      <SiteFooter locale={locale} page={page} />
     </div>
     <script>
       import '../scripts/motion';
       import '../scripts/appearance';
+      import {
+        initCatalogue,
+        limitViewTransitions,
+      } from '../scripts/catalogue';
+      initCatalogue();
+      limitViewTransitions();
     </script>
   </body>
 </html>

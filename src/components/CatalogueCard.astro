@@ -2,27 +2,48 @@
 import type { MiniappDescriptor } from '../lib/miniapp-registry';
 import { miniappPath, type Locale } from '../lib/locales';
 import { getCommon } from '../i18n/common';
+import AppIcon from './AppIcon.astro';
 
 interface Props {
   locale: Locale;
   app: MiniappDescriptor;
+  index: number;
+  newUntil?: string | undefined;
 }
-const { locale, app } = Astro.props;
+const { locale, app, index, newUntil } = Astro.props;
 const copy = getCommon(locale);
 const metadata = app.copy[locale];
 ---
 
-<article class="catalogue-card">
-  <div class="card-symbol" aria-hidden="true">
-    ↗
-  </div>
-  <h3>{metadata.title}</h3>
-  <p>{metadata.description}</p>
+<article
+  class="catalogue-card"
+  style={`--card-index: ${index}`}
+  data-new-until={newUntil}
+>
+  {/* The row's name is its visible text: title, category and use (WCAG 2.5.3). */}
   <a class="card-link" href={miniappPath(locale, app.slug)}>
-    <span>
-      {copy.catalogue.open}
-      <span class="sr-only">: {metadata.title}</span>
-    </span>
-    <span aria-hidden="true">↗</span>
+    <AppIcon
+      slug={app.slug}
+      title={metadata.title}
+      icon={app.icon}
+      size="row"
+    />
+    <div class="card-text">
+      <div class="card-title-row">
+        {newUntil && (
+          <span class="new-badge" data-motion="new-badge">
+            <span class="new-badge-pill">{copy.catalogue.new}</span>
+          </span>
+        )}
+        <h3>{metadata.title}</h3>
+        <span class="card-category">
+          {copy.catalogue.categories[app.category]}
+        </span>
+      </div>
+      <p>{metadata.description}</p>
+    </div>
+    <svg class="card-arrow" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M6 3.5 10.5 8 6 12.5" />
+    </svg>
   </a>
 </article>
