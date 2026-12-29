@@ -3,7 +3,18 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { requireValue } from "./git-tree.mjs";
 
-const pages = ["404.html", "en/index.html", "es/index.html", "index.html"];
+const pages = [
+  "404.html",
+  "en/credits/index.html",
+  "en/index.html",
+  "en/legal-notice/index.html",
+  "en/privacy/index.html",
+  "es/aviso-legal/index.html",
+  "es/creditos/index.html",
+  "es/index.html",
+  "es/privacidad/index.html",
+  "index.html",
+];
 
 async function walk(root, prefix = "") {
   const files = [];
@@ -32,6 +43,13 @@ export async function verifyBuild(root, entries) {
     ),
   ].sort();
   const files = await walk(root);
+  for (const path of files.filter((name) => name.endsWith(".html")))
+    requireValue(
+      !/\[(?:PENDIENTE|PENDING)[^\]]*\]/.test(
+        await readFile(join(root, path), "utf8"),
+      ),
+      "A page still shows a pending detail.",
+    );
   const html = files.filter((path) => path.endsWith(".html")).sort();
   requireValue(
     JSON.stringify(html) === JSON.stringify(expected),

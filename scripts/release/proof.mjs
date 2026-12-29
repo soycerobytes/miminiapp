@@ -109,6 +109,24 @@ export function projectionHash(files) {
   return sha256(JSON.stringify(entries));
 }
 
+const platformFiles = new Set([
+  "astro.config.mjs",
+  "package-lock.json",
+  "package.json",
+  "tsconfig.json",
+  ".node-version",
+  ".npmrc",
+]);
+
+/** Shared application files. Workflows, controls, policy and hosting stay out. */
+export function isPlatform(path) {
+  return (
+    platformFiles.has(path) ||
+    (path.startsWith("src/") && !path.startsWith("src/miniapps/")) ||
+    (path.startsWith("public/") && !/^public\/brand\/[^/]+\//.test(path))
+  );
+}
+
 export function allowedChanges(base, candidate, updates) {
   const previous = verifyCatalogue(base.files);
   const current = verifyCatalogue(candidate.files);
@@ -131,6 +149,8 @@ export function allowedChanges(base, candidate, updates) {
     paths.length > 0 &&
       paths.every((path) => {
         if (path === selectionPath || path === registryPath) return true;
+        // The platform travels with every release; the controls never do.
+        if (isPlatform(path)) return true;
         const before = fileOwner(path, previous);
         const after = fileOwner(path, current);
         return (
