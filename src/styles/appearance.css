@@ -226,6 +226,30 @@
     justify-self: end;
   }
 }
+.site-header {
+  container: site-header / inline-size;
+}
+@container site-header (max-width: 15rem) {
+  .site-header > .brand,
+  .site-header > .locale-navigation,
+  .site-header > .primary-navigation,
+  .site-header > .header-controls {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  .site-header > .brand {
+    grid-row: 1;
+  }
+  .site-header > .locale-navigation {
+    grid-row: 2;
+  }
+  .site-header > .primary-navigation {
+    grid-row: 3;
+  }
+  .site-header > .header-controls {
+    grid-row: 4;
+  }
+}
 @media (forced-colors: active) {
   .appearance-option[aria-pressed='true'] {
     outline: 2px solid Highlight;

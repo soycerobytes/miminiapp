@@ -1,0 +1,13 @@
+---
+interface Props {
+  target?: string;
+}
+const { target } = Astro.props;
+---
+
+{target && <link rel="expect" href={`#${target}`} blocking="render" />}
+<style is:inline>
+  @view-transition {
+    navigation: auto;
+  }
+</style>

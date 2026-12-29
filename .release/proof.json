@@ -1,0 +1,11 @@
+{
+  "baseSha": "eeff4ad461e182f0e3ae5287fcc117d0046c11d2",
+  "destinationRepositoryId": "1470909606",
+  "releaseId": "release-001",
+  "schemaVersion": 2,
+  "updates": [
+    "plan-b"
+  ],
+  "treeSha256": "f26daeaae07ff7f9be55b03eba3953330b7f4638917b69da3ad9e5a78fb00b3d",
+  "signature": "7V4RMJQhNRUmKeT7W9vp0k0ysoBAef8BDcZ1eD3yyYvY9NQX4sNwnGvNst10IL8Jr1TLddICgsMqo_jbyqyzAw"
+}

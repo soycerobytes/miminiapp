@@ -1,0 +1,39 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import LegalPage from '../../components/LegalPage.astro';
+import { getLegal } from '../../i18n/legal';
+import {
+  institutionalPageIds,
+  institutionalPages,
+  isLocale,
+  locales,
+  type InstitutionalPageId,
+} from '../../lib/locales';
+
+export function getStaticPaths() {
+  return locales.flatMap((locale) =>
+    institutionalPageIds.map((id) => ({
+      params: { locale, page: institutionalPages[id][locale] },
+      props: { id },
+    })),
+  );
+}
+
+interface Props {
+  id: InstitutionalPageId;
+}
+
+const { locale } = Astro.params;
+if (!isLocale(locale)) throw new Error('Unsupported page locale.');
+const { id } = Astro.props;
+const copy = getLegal(locale)[id];
+---
+
+<SiteLayout
+  locale={locale}
+  title={`${copy.title} · MiMiniApp`}
+  description={copy.description}
+  page={id}
+>
+  <LegalPage locale={locale} page={id} />
+</SiteLayout>

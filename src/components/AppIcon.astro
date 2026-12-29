@@ -1,0 +1,29 @@
+---
+import { inlineIcon } from '../lib/icon-art';
+
+interface Props {
+  slug: string;
+  title: string;
+  icon?: string;
+  /** Catalogue rows show the large icon; page headings the small one. */
+  size: 'row' | 'heading';
+}
+const { slug, title, icon, size } = Astro.props;
+const svg = inlineIcon(icon);
+---
+
+<span
+  class:list={['app-icon', `app-icon-${size}`]}
+  style={`view-transition-name: app-icon-${slug}`}
+  aria-hidden="true"
+>
+  <span class="app-icon-art" data-motion="app-icon" data-icon={slug}>
+    {svg ? (
+      <Fragment set:html={svg} />
+    ) : icon ? (
+      <img src={icon} alt="" width="80" height="80" decoding="async" />
+    ) : (
+      <span class="app-icon-placeholder">{title.slice(0, 1)}</span>
+    )}
+  </span>
+</span>

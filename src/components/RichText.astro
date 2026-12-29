@@ -1,0 +1,38 @@
+---
+import { getLegal } from '../i18n/legal';
+import type { Locale } from '../lib/locales';
+import type { Inline } from '../lib/rich-text';
+
+interface Props {
+  tokens: Inline[];
+  locale: Locale;
+}
+
+const { tokens, locale } = Astro.props;
+const copy = getLegal(locale);
+---
+
+{tokens.map((token) => {
+  switch (token.kind) {
+    case 'strong':
+      return <strong>{token.text}</strong>;
+    case 'code':
+      return <code>{token.text}</code>;
+    case 'pending':
+      return (
+        <mark class="legal-pending" title={copy.pending}>
+          {token.text}
+        </mark>
+      );
+    case 'link':
+      return token.external ? (
+        <a href={token.href} rel="external noopener noreferrer">
+          {token.text}
+        </a>
+      ) : (
+        <a href={token.href}>{token.text}</a>
+      );
+    default:
+      return token.text;
+  }
+})}

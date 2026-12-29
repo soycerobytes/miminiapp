@@ -35,11 +35,13 @@ const en = getCommon('en').errors;
 <style>
   .not-found {
     padding-block: 3rem 4rem;
+    overflow-wrap: anywhere;
   }
   .error-code {
     color: var(--color-brand);
     font-family: var(--font-heading);
-    font-size: 5rem;
+    /* Decorative: it never grows past a third of the screen. */
+    font-size: min(5rem, 30vw);
     font-weight: 700;
     line-height: 1;
   }

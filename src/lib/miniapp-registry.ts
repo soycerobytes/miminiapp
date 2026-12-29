@@ -28,6 +28,10 @@ export interface MiniappDescriptor {
   readonly tags?: readonly string[];
   /** Calendar date of first publication, YYYY-MM-DD; required once published. */
   readonly publishedAt?: string;
+  /** Opt-in compact page heading; omitted retains the standard presentation. */
+  readonly presentation?: 'standard' | 'focused';
+  /** Own static logo under /brand/, never a remote image or a UI import. */
+  readonly icon?: string;
   readonly copy: Readonly<Record<Locale, MiniappCopy>>;
 }
 
@@ -113,6 +117,22 @@ export function validateRegistry(
       );
     }
     const tags: unknown = descriptor.tags;
+    if (
+      descriptor.icon !== undefined &&
+      (typeof descriptor.icon !== 'string' ||
+        !/^\/brand\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.(?:svg|png|webp)$/.test(
+          descriptor.icon,
+        ))
+    ) {
+      throw new Error(`Invalid local icon for miniapp: ${descriptor.id}`);
+    }
+    if (
+      descriptor.presentation !== undefined &&
+      descriptor.presentation !== 'standard' &&
+      descriptor.presentation !== 'focused'
+    ) {
+      throw new Error(`Invalid presentation for miniapp: ${descriptor.id}`);
+    }
     if (
       tags !== undefined &&
       (!Array.isArray(tags) ||

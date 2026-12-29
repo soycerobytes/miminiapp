@@ -1,0 +1,131 @@
+---
+import RichText from './RichText.astro';
+import { getLegal } from '../i18n/legal';
+import type { PrivacyPage } from '../i18n/legal/types';
+import type { InstitutionalPageId, Locale } from '../lib/locales';
+import { parseBlocks, parseInline } from '../lib/rich-text';
+
+interface Props {
+  locale: Locale;
+  page: InstitutionalPageId;
+}
+
+const { locale, page } = Astro.props;
+const legal = getLegal(locale);
+const copy = legal[page];
+const privacy: PrivacyPage | undefined =
+  page === 'privacy' ? legal.privacy : undefined;
+const tables = privacy ? ['storage', 'history'] : [];
+const sections = Object.entries(copy.sections).map(([id, section]) => ({
+  id,
+  title: section.title,
+  blocks: parseBlocks(section.body, locale, tables),
+}));
+const inline = (text: string) => parseInline(text, locale);
+---
+
+<article class="legal-page" aria-labelledby="legal-title">
+  <header class="legal-heading">
+    <h1 id="legal-title">{copy.title}</h1>
+    <p>{copy.description}</p>
+    {copy.updated && (
+      <p class="legal-updated">
+        {legal.updatedLabel}:{' '}
+        <RichText tokens={inline(copy.updated)} locale={locale} />
+      </p>
+    )}
+  </header>
+  {sections.length > 3 && (
+    <nav class="legal-contents" aria-labelledby="legal-contents-title">
+      <h2 id="legal-contents-title">{legal.contents}</h2>
+      <ol>
+        {sections.map((section) => (
+          <li>
+            <a href={`#${section.id}`}>{section.title}</a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )}
+  <div class="legal-prose">
+    {sections.map((section) => (
+      <section id={section.id} aria-labelledby={`${section.id}-title`}>
+        <h2 id={`${section.id}-title`}>{section.title}</h2>
+        {section.blocks.map((block) => {
+          if (block.kind === 'paragraph')
+            return (
+              <p>
+                <RichText tokens={block.content} locale={locale} />
+              </p>
+            );
+          if (block.kind === 'list')
+            return (
+              <ul>
+                {block.items.map((item) => (
+                  <li>
+                    <RichText tokens={item} locale={locale} />
+                  </li>
+                ))}
+              </ul>
+            );
+          if (privacy && block.name === 'storage')
+            return (
+              <ul
+                class="storage-list"
+                aria-label={privacy.storage.caption}
+                data-storage-inventory
+              >
+                {Object.entries(privacy.storage.entries).map(([key, entry]) => (
+                  <li data-storage-key={key}>
+                    <h3>
+                      <span class="visually-hidden">
+                        {privacy.storage.headers.key}:
+                      </span>
+                      <code>{key}</code>
+                    </h3>
+                    <dl>
+                      <div>
+                        <dt>{privacy.storage.headers.area}</dt>
+                        <dd>{privacy.storage.areas[entry.area]}</dd>
+                      </div>
+                      <div>
+                        <dt>{privacy.storage.headers.purpose}</dt>
+                        <dd>{entry.purpose}</dd>
+                      </div>
+                      <div>
+                        <dt>{privacy.storage.headers.duration}</dt>
+                        <dd>{entry.duration}</dd>
+                      </div>
+                    </dl>
+                  </li>
+                ))}
+              </ul>
+            );
+          if (privacy && block.name === 'history')
+            return (
+              <table class="legal-table">
+                <caption>{privacy.history.caption}</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">{privacy.history.headers.date}</th>
+                    <th scope="col">{privacy.history.headers.change}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {Object.values(privacy.history.entries).map((entry) => (
+                    <tr>
+                      <td>
+                        <RichText tokens={inline(entry.date)} locale={locale} />
+                      </td>
+                      <td>{entry.change}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            );
+          return null;
+        })}
+      </section>
+    ))}
+  </div>
+</article>

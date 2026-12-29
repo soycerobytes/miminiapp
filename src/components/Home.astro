@@ -6,6 +6,7 @@ import EmptyCatalogue from './EmptyCatalogue.astro';
 import { getCommon } from '../i18n/common';
 import type { Locale } from '../lib/locales';
 import type { MiniappDescriptor } from '../lib/miniapp-registry';
+import { featureNewest } from '../lib/catalogue-news';
 
 interface Props {
   locale: Locale;
@@ -13,9 +14,10 @@ interface Props {
 }
 const { locale, apps } = Astro.props;
 const copy = getCommon(locale);
+const catalogue = featureNewest(apps);
 ---
 
-<SiteLayout locale={locale}>
+<SiteLayout locale={locale} home>
   <section class="home-hero" aria-labelledby="hero-title">
     <div>
       <span class="laboratory-badge">{copy.hero.badge}</span>
@@ -47,10 +49,7 @@ const copy = getCommon(locale);
     aria-labelledby="catalogue-title"
   >
     <div class="section-heading">
-      <div>
-        <p class="eyebrow">{copy.catalogue.eyebrow}</p>
-        <h2 id="catalogue-title">{copy.catalogue.title}</h2>
-      </div>
+      <h2 id="catalogue-title">{copy.catalogue.title}</h2>
       <p class="catalogue-quiet">
         {copy.catalogue.quietLines.map((line, index) => (
           <>
@@ -63,9 +62,18 @@ const copy = getCommon(locale);
     {apps.length === 0 ? (
       <EmptyCatalogue locale={locale} />
     ) : (
-      <div class="catalogue-grid">
-        {apps.map((app) => (
-          <CatalogueCard locale={locale} app={app} />
+      <div class="catalogue-grid" data-catalogue-list>
+        {catalogue.apps.map((app, index) => (
+          <CatalogueCard
+            locale={locale}
+            app={app}
+            index={index}
+            newUntil={
+              app.slug === catalogue.newApp?.slug
+                ? catalogue.newApp.until
+                : undefined
+            }
+          />
         ))}
       </div>
     )}
