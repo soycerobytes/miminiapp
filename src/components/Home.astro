@@ -68,11 +68,7 @@ const catalogue = featureNewest(apps);
             locale={locale}
             app={app}
             index={index}
-            newUntil={
-              app.slug === catalogue.newApp?.slug
-                ? catalogue.newApp.until
-                : undefined
-            }
+            isNew={app.slug === catalogue.newest}
           />
         ))}
       </div>

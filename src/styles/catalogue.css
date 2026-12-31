@@ -158,7 +158,7 @@
       grid-area: 2 / 1 / 3 / -1;
     }
     /* The sticker overhangs the top corner: the icon starts below it. */
-    [data-new-until] .card-link {
+    [data-new] .card-link {
       padding-top: 2rem;
     }
   }
@@ -179,7 +179,7 @@
     top: -0.8125rem;
     left: -0.625rem;
     z-index: 1;
-    display: none;
+    display: inline-flex;
   }
   .new-badge-pill {
     position: relative;
@@ -214,15 +214,12 @@
     content: '';
     transform: translateX(-2.5rem) skewX(-20deg);
   }
-  [data-new-until] {
+  [data-new] {
     grid-column: 1 / -1;
     /* Room above for the sticker's overhang. */
     margin-top: 0.75rem;
   }
-  [data-new-until] .new-badge {
-    display: inline-flex;
-  }
-  [data-new-until] .card-link {
+  [data-new] .card-link {
     padding-block: 1.125rem;
     border-color: color-mix(
       in srgb,
@@ -235,22 +232,22 @@
       var(--color-panel) 60%
     );
   }
-  [data-new-until] .card-title-row {
+  [data-new] .card-title-row {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.375rem;
   }
-  [data-new-until] h3 {
+  [data-new] h3 {
     font-size: 1.25rem;
   }
-  [data-new-until] .app-icon-row {
+  [data-new] .app-icon-row {
     width: 4.5rem;
     height: 4.5rem;
   }
   /* A shorter row on wide screens: room so the sticker never touches the
      icon. */
   @media (min-width: 48rem) {
-    [data-new-until] .card-link {
+    [data-new] .card-link {
       padding-block: 1.625rem 1.125rem;
     }
   }

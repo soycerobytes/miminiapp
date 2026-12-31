@@ -8,9 +8,9 @@ interface Props {
   locale: Locale;
   app: MiniappDescriptor;
   index: number;
-  newUntil?: string | undefined;
+  isNew: boolean;
 }
-const { locale, app, index, newUntil } = Astro.props;
+const { locale, app, index, isNew } = Astro.props;
 const copy = getCommon(locale);
 const metadata = app.copy[locale];
 ---
@@ -18,7 +18,7 @@ const metadata = app.copy[locale];
 <article
   class="catalogue-card"
   style={`--card-index: ${index}`}
-  data-new-until={newUntil}
+  data-new={isNew ? '' : undefined}
 >
   {/* The row's name is its visible text: title, category and use (WCAG 2.5.3). */}
   <a class="card-link" href={miniappPath(locale, app.slug)}>
@@ -30,7 +30,7 @@ const metadata = app.copy[locale];
     />
     <div class="card-text">
       <div class="card-title-row">
-        {newUntil && (
+        {isNew && (
           <span class="new-badge" data-motion="new-badge">
             <span class="new-badge-pill">{copy.catalogue.new}</span>
           </span>

@@ -1,11 +1,6 @@
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function initCatalogue() {
-  // The build marks the newest app; the badge expires here without a deploy.
-  for (const card of document.querySelectorAll<HTMLElement>('[data-new-until]'))
-    if (Date.now() >= Date.parse(card.dataset.newUntil!))
-      delete card.dataset.newUntil;
-
   const list = document.querySelector<HTMLElement>('[data-catalogue-list]');
   if (list && !reduced() && 'IntersectionObserver' in window) {
     list.dataset.catalogueMotion = 'waiting';
